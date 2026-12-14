@@ -1,0 +1,130 @@
+# My view on clean code: *a title of your own*
+
+<!--
+The template for your report in Assignment 3: copy it to report.md in the root of your repo and write there, never
+in this file. Keep the headings. Replace each comment with your text.
+
+You write the report as you go: most exercises end with a step "Your findings on ..." that tells you which chapter
+to add a few lines to. Bullets are fine while you work; rewrite them into prose before you hand in.
+
+Every claim about your own work needs evidence that only you have: a commit (its SHA, linked), a line of code, a
+number you measured, a mistake you made. A general definition without an example of your own does not count.
+
+doc/writing-the-report.md explains what each part should contain, and how it is graded.
+-->
+
+- **Name:** *Oskar Collijn*
+- **Email:** *oskar.collijn0006@stud.hkr.se*
+- **Education program:** *Datasystemutvecklingsprogrammet*
+- **Group in Assignment 2:** *the group, and a link to its repo*
+- **Video:** *link to your video, 5 to 7 minutes*
+
+## 1 What I think clean code is, version 1
+In my opinion clean code has a clear structure with variables and methods whose names are relevant and make their purpose easy to understand. I think that methods that are relevant to each other should be grouped together. If the programmer wants to add another method in an already existing file the method should be placed close to other methods with similar logic. Classes within the project should have clear responsibilities, and should only contain data or functionality that is the
+responsibility of that class.
+
+I think the code's testability also indicates clean code. Nested and duplicated code can make testing more difficult. Small changes to the code should not result in having to modify large portions of existing code. It should be possible to create and test objects without interfering with other parts of the program. Already existing classes should not require existing classes or methods to be modified.
+
+Another important part of clean code, in my opinion, is it should be possible to add new functionality to the program without already existing functionality being destroyed. A new class or method should not require for existing classes or methods to be modified. The structure of the program should facilitate future development.
+
+## 2 The project and its tools
+
+<!--
+How a Python project is set up in the course, and the tools that keep it in order: uv, poe, ruff, pytest, coverage.
+Which helped you, which got in your way, and which would you keep in your next project?
+-->
+
+### What I did
+I got introduced to many new tools to use when creating and working with a project. The only tools I had really worked with before, were Markdown and Git. But working with code analysis tools was fairly new. These were interesting to use because you could see direcly a response of the code written. When I wanted to investigate the codes complexity I used "uv run poe metrics". After seeing the result it gave a clear picture if the code needed improvement. Working with Mermaid was very useful, being able to see the changes directly saved a lot of time.
+
+### An open question
+When working with these new tools a question arose, Can automated code analysis tools really decide if the code is good? First impression is, of course it does. You get a result directly if the code is easy too read for others, or if the tests are successful. But this data does not take into consideration of other important aspects. The code may be 100% in the test coverage, but is every test scenario thought of? There may be more factors that need to be tested which these programs do not account for. Does the code follow the business logic of the company and does it live up to the customers' expectations? 
+
+
+### What I think now
+I think these tools are great to use when working with a project, if you have tests that are compatlible with the source code these tools intantly react if something is not in order. I wanted to try the tools by making an error on purpose to see if it gave a negative result, which it did. Before the change the tests resulted 8/8 passed. After this, I changed the amount of dice that should be rolled from 5 to 6. As the test controlled the amount the tool reacted on this, by going to 7/8 passed tests ([`My first test`](https://github.com/oskarc-source/clean-code/commit/f8e87adf26f15d27525042044a7b73c8a10edf59)). Without this test pytest would be able to report all test to pass, even though the program would not be working as intented. So these tools cannot determine on their own business logic, costumers expectations and the code's overall context.
+
+## 3 Unit tests
+
+<!-- Writing tests: what to test, arrange-act-assert, fixtures, parametrize, coverage and what it does not show. -->
+
+### What I did
+
+### An open question
+
+### What I think now
+
+## 4 TDD
+
+<!-- Test-driven development: red, green, refactor, and what it did to your code and the way you worked. -->
+
+### What I did
+
+### An open question
+
+### What I think now
+
+## 5 Code that is hard to test
+
+<!--
+Code that was not written to be tested: what made it hard (input, output, randomness, time, globals),
+characterisation tests, seams, test doubles and monkeypatch.
+-->
+
+### What I did
+
+### An open question
+
+### What I think now
+
+## 6 Clean code
+
+<!-- Names, functions, structure, smells and refactorings: the code you made cleaner, and the rules you broke. -->
+
+### What I did
+
+### An open question
+
+### What I think now
+
+## 7 Metrics
+
+<!-- The numbers from ruff, radon, complexipy and coverage: what they showed, and what they did not. -->
+
+### What I did
+
+### An open question
+
+### What I think now
+
+## 8 Teamwork in Assignment 2
+
+<!--
+What you saw of your own and your group's work: what was hard or a challenge, in the code and between you, and a
+part of your own work you are pleased with. From your diary and the group's history.
+-->
+
+## 9 My own refactoring
+
+<!--
+A small refactoring of your own, in this repo: the code before, the tests you put around it first, the steps, and
+the code after, measured before and after. Link the commits, and the tags before and after.
+-->
+
+## 10 The whole quiz
+
+<!--
+For grade 4 and 5: the rest of the quiz after chapter 9, under test and refactored, both bugs fixed test first,
+measured before and after. If you aim for grade 3, write "Not done." here.
+-->
+
+## 11 What I think clean code is, version 2
+
+<!--
+Written last. What you think clean code is now, set next to version 1: what changed, what did not, and why. Point to
+the chapters that changed your mind.
+-->
+
+## 12 References
+
+<!-- The sources you refer to in the text: at least one from the course and one from outside it. -->
