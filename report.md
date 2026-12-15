@@ -49,10 +49,52 @@ I think these tools are great to use when working with a project, if you have te
 <!-- Writing tests: what to test, arrange-act-assert, fixtures, parametrize, coverage and what it does not show. -->
 
 ### What I did
+I learned about unit tests, the purpose of FakeDie, fixtures and parametrizing. Unit tests were very interesting as they verify expected behavior from the game's logic, and give immediate feedback on what works. FakeDie was helpful as it removes the random numbers from the dice in the game, and instead sets predefined values to control the game's logic. This helps check that certain variables have the correct values as intended. Parametrizing helps reduce code duplication, and makes it possible to test many values using the same function. Using fixtures, I learned that they can reduce code duplication as we do not need to create a new PigGame manually in every test. The great thing about fixtures is that they create a new independent game for every test.
+```python
+@pytest.fixture
+def game():
+    """A two-player game with a low goal, so that a few rolls can win it."""
+    return PigGame(["Ada", "Bo"], goal=20)
+```
+The code example above is found in [test_game.py](tests/pig/test_game.py).
 
 ### An open question
+After working with this exercise I wondered: how do we know when we have written enough unit tests? When testing the PigGame we test it in several important scenarios that may result in bugs, if the game is not correctly implemented. But there are always more things that may occur that developers may not have thought of. These issues can be resolved when they are discovered but how do we know when developing whether we have written enough tests. In the last section of exercise 4, we added a test in which Ada scores exactly 20 points:
+
+![PigGame coverage before the bug was discovered](img/pig-coverage-before.png)
+*Figure: Coverage results from running `uv run poe coverage`
+before discovering the bug in PigGame.*
+
+```python
+def test_a_score_exactly_at_the_goal_wins(game):
+    game.die = FakeDie(6, 6, 4, 4)
+    for _ in range(4):
+        game.roll()
+
+    game.hold()
+
+    assert game.winner == "Ada"
+```
+The code example above is found in [test_game.py](tests/pig/test_game.py).
+
+When running the new test, I received the following error:
+
+```text
+AssertionError: assert None == 'Ada'
+```
+
+Before the newly discovered bug this was the code used in [game.py](src/pig/game.py).
+```python
+    if self.scores[self.player] > self.goal:
+```
+This code checked whether the player's score was above the game's goal. The player would not win if the player's score was equal to the goal.
+```python
+    if self.scores[self.player] >= self.goal:
+```
+After discovering the bug, this small change to the code made it possible to win if the player's score is equal to or greater than the goal. When running the tests again it resulted in all 27 PigGame tests passed.
 
 ### What I think now
+From this bug I concluded a small error in the game logic can result in incorrect program behavior. Even though we ran multiple tests it is important to test the core game logic. This exercise also taught me the importance of testing boundary values. The coverage report showed 100% coverage, but when we tested the boundary value of exactly 20 points, the new test failed. When creating unit tests I think that the core logic of the game should be prioritized. Critical functions or methods that have a major impact on the game should be tested thoroughly, while smaller methods with less important functions need to be tested but may require less extensive testing. I think it is a matter of balance, writing tests takes time and that is why a well-thought-out testing plan is essential.
 
 ## 4 TDD
 
