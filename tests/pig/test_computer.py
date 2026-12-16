@@ -9,7 +9,7 @@
 # [x] 4. the limit is 20 by default
 # [x] 5. the limit can be chosen: HoldAt(10) holds at 10
 # [x] 6. holds below the limit when holding wins the game: score 95, turn total 5, goal 100
-# [ ] 7. rolls when holding is one short of winning: score 95, turn total 4
+# [x] 7. rolls when holding is one short of winning: score 95, turn total 4
 
 # play_turn
 # [ ] 8. rolls until the strategy holds, then holds: dice 6, 6, 6, 4 give 22, and it is Bo's turn
@@ -30,17 +30,10 @@ def game():
     return PigGame(["Ada", "Bo"])
 
 
-def test_hold_at_20_rolls_when_the_turn_total_is_0(game):
-    strategy = HoldAt(20)
-
-    assert strategy.wants_to_roll(game)
-
-
-def test_hold_at_20_holds_when_the_turn_total_is_20(game):
-    strategy = HoldAt(20)
-    game.turn_total = 20
-
-    assert not strategy.wants_to_roll(game)
+@pytest.fixture
+def strategy():
+    """A strategy fixture of HoldAt(20)"""
+    return HoldAt(20)
 
 
 @pytest.mark.parametrize(
@@ -48,10 +41,11 @@ def test_hold_at_20_holds_when_the_turn_total_is_20(game):
     [
         (19, True),
         (25, False),
+        (20, False),
+        (0, True),
     ],
 )
-def test_hold_at_20_around_the_limit(game, turn_total, expected):
-    strategy = HoldAt(20)
+def test_hold_at_20_around_the_limit(game, turn_total, expected, strategy):
     game.turn_total = turn_total
 
     assert strategy.wants_to_roll(game) == expected
@@ -70,16 +64,14 @@ def test_hold_at_10_holds_when_the_turn_total_is_10(game):
     assert not strategy.wants_to_roll(game)
 
 
-def test_hold_at_holds_when_holding_wins_the_game(game):
-    strategy = HoldAt(20)
+def test_hold_at_holds_when_holding_wins_the_game(game, strategy):
     game.scores[game.player] = 95
     game.turn_total = 5
 
     assert not strategy.wants_to_roll(game)
 
 
-def test_hold_at_rolls_when_one_point_short_of_winning(game):
-    strategy = HoldAt(20)
+def test_hold_at_rolls_when_one_point_short_of_winning(game, strategy):
     game.scores[game.player] = 95
     game.turn_total = 4
 
