@@ -38,7 +38,9 @@ Which helped you, which got in your way, and which would you keep in your next p
 I got introduced to many new tools to use when creating and working with a project. The only tools I had really worked with before, were Markdown and Git. But working with code analysis tools was fairly new. These were interesting to use because you could see direcly a response of the code written. When I wanted to investigate the codes complexity I used "uv run poe metrics". After seeing the result it gave a clear picture if the code needed improvement. Working with Mermaid was very useful, being able to see the changes directly saved a lot of time.
 
 ### An open question
-When working with these new tools a question arose, Can automated code analysis tools really decide if the code is good? First impression is, of course it does. You get a result directly if the code is easy too read for others, or if the tests are successful. But this data does not take into consideration of other important aspects. The code may be 100% in the test coverage, but is every test scenario thought of? There may be more factors that need to be tested which these programs do not account for. Does the code follow the business logic of the company and does it live up to the customers' expectations? 
+When working with these new tools a question arose, Can automated code analysis tools really decide if the code is good?
+
+First impression is, of course it does. You get a result directly if the code is easy too read for others, or if the tests are successful. But this data does not take into consideration of other important aspects. The code may be 100% in the test coverage, but is every test scenario thought of? There may be more factors that need to be tested which these programs do not account for. Does the code follow the business logic of the company and does it live up to the customers' expectations? 
 
 
 ### What I think now
@@ -59,7 +61,9 @@ def game():
 The code example above is found in [test_game.py](tests/pig/test_game.py).
 
 ### An open question
-After working with this exercise I wondered: how do we know when we have written enough unit tests? When testing the PigGame we test it in several important scenarios that may result in bugs, if the game is not correctly implemented. But there are always more things that may occur that developers may not have thought of. These issues can be resolved when they are discovered but how do we know when developing whether we have written enough tests. In the last section of exercise 4, we added a test in which Ada scores exactly 20 points:
+After working with this exercise I wondered: how do we know when we have written enough unit tests? 
+
+When testing the PigGame we test it in several important scenarios that may result in bugs, if the game is not correctly implemented. But there are always more things that may occur that developers may not have thought of. These issues can be resolved when they are discovered but how do we know when developing whether we have written enough tests. In the last section of exercise 4, we added a test in which Ada scores exactly 20 points:
 
 ![PigGame coverage before the bug was discovered](img/pig-coverage-before.png)
 *Figure: Coverage results from running `uv run poe coverage`
@@ -101,7 +105,7 @@ From this bug I concluded a small error in the game logic can result in incorrec
 <!-- Test-driven development: red, green, refactor, and what it did to your code and the way you worked. -->
 
 ### What I did
-When working with TDD I learned how helpful Red-Green-Refactor is. I think it was interesting and instructive, that I gradually implemented tests and then added the functionality was way to move forward working with the code. However, as this was a new way for me to work as I am used to implementing the functionality first and then fix potential errors. But working more with this I appreciate the way of working as it builds the functionality of the game gradually. One big difference from working with this similar to exercise 4, is that now I actually use the tools. Fixtures and parametrization were used during the development of the tests, which helped a lot with less duplicated code.
+When working with TDD I learned how helpful Red-Green-Refactor is. I think it was interesting and instructive, that I gradually implemented tests and then added the functionality was way to move forward working with the code. However, as this was a new way for me to work as I am used to implementing the functionality first and then fix potential errors. But working more with this I appreciate the way of working as it builds the functionality of the game gradually. One big difference from working with this similar to Exercise 4, is that now I actually use the tools. Fixtures and parametrization were used during the development of the tests, which helped a lot with less duplicated code.
 
 The test in my Red commit failed with: [IndexError: pop from empty list](https://github.com/oskarc-source/clean-code/commit/40fc535). The reason for this is that the player continued to roll even though the roll was 1.
 
@@ -116,11 +120,17 @@ The same test in my Green commit passed: [Green: play_turn stops on a one](https
 
     game.hold()
 ``` 
-Now `if roll == 1:` checks if the roll is 1, and if it rolled 1 it uses `return` to end the function.
+Now `if roll == 1:` checks if the roll is 1, and if it rolled 1 it uses `return` to end the function and prevents `game.hold()` to be run.
 
 ### An open question
+After working with TDD and writing the tests before the functionality, I wondered: How do you write tests first, if the customer is not certain of what fuctiontionality should be included in the program?
+
+When developing the tests for the PigGame, we have a clear picture of how the game should work and what functionality is expected from it. This makes writing tests before implementing the development reasonable. But if we do not have specified requirements this approach can be more difficult. Writing a test where the expected behaivour is unknown is a risk of becoming a problem. If the costumer later wants to change the functionalty of the program, the tests written before may risk of becoming unrelevant and new tests need to be implemented. Even though these risks may occur, the approach may help the developer to discover obscurities in the customers requirments. If the developer develops small steps may make it easier to adapt to the new reqiurements.
 
 ### What I think now
+I think that writing tests before implementing the functionality is a good way to approach projects and programs. Before working with TDD the requirements should be set, and if changed it should not lead to many old tests being useless. The whole programs reqiurements does not need to be as stricts, as things always change and people develop new ideas. But a programs functionality needs to be changed as little as it can, for this approach to be as effective as possible. I think that writing tests before the functionality is a safer way to approach as you think of the consequences before writing the function.
+
+However, as I discovered in Exercise 04, a bug was discovered in the PigGame winning condition even though it resulted in 100% test coverage. This made me realise that the quality of the tests is what matters most. TDD gives me more confidence when developing a new functionality, because it provides continuous feedback from the tests as long as the tests are well designed. 
 
 ## 5 Code that is hard to test
 
