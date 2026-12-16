@@ -8,7 +8,7 @@
 # [x] 3. HoldAt(20) rolls when the turn total is 19, and holds at 25
 # [x] 4. the limit is 20 by default
 # [x] 5. the limit can be chosen: HoldAt(10) holds at 10
-# [ ] 6. holds below the limit when holding wins the game: score 95, turn total 5, goal 100
+# [x] 6. holds below the limit when holding wins the game: score 95, turn total 5, goal 100
 # [ ] 7. rolls when holding is one short of winning: score 95, turn total 4
 
 # play_turn
@@ -76,3 +76,11 @@ def test_hold_at_holds_when_holding_wins_the_game(game):
     game.turn_total = 5
 
     assert not strategy.wants_to_roll(game)
+
+
+def test_hold_at_rolls_when_one_point_short_of_winning(game):
+    strategy = HoldAt(20)
+    game.scores[game.player] = 95
+    game.turn_total = 4
+
+    assert strategy.wants_to_roll(game)
