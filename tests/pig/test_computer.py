@@ -70,7 +70,6 @@ def test_hold_at_10_holds_when_the_turn_total_is_10(game):
     assert not strategy.wants_to_roll(game)
 
 
-@pytest.mark.xfail(strict=True, reason="HoldAt does not consider the winning score yet")
 def test_hold_at_holds_when_holding_wins_the_game(game):
     strategy = HoldAt(20)
     game.scores[game.player] = 95
