@@ -96,7 +96,6 @@ def test_play_turn_stops_on_a_one(game, fake_die, strategy):
     assert game.player == "Bo"
 
 
-@pytest.mark.xfail(strict=True, reason="play_turn does not return the rolled values yet")
 def test_play_turn_returns_the_rolled_values(game, fake_die, strategy):
     game.die = fake_die(6, 6, 6, 4)
     expected_rolls = [6, 6, 6, 4]
