@@ -57,7 +57,6 @@ def test_hold_at_20_around_the_limit(game, turn_total, expected):
     assert strategy.wants_to_roll(game) == expected
 
 
-@pytest.mark.xfail(strict=True, reason="HoldAt has no default limit yet")
 def test_hold_at_has_a_default_limit_of_20():
     strategy = HoldAt()
 
