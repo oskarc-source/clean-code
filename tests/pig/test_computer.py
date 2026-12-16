@@ -12,7 +12,7 @@
 # [x] 7. rolls when holding is one short of winning: score 95, turn total 4
 
 # play_turn
-# [ ] 8. rolls until the strategy holds, then holds: dice 6, 6, 6, 4 give 22, and it is Bo's turn
+# [x] 8. rolls until the strategy holds, then holds: dice 6, 6, 6, 4 give 22, and it is Bo's turn
 # [ ] 9. stops on a 1: dice 5, 1 give a score of 0, and it is Bo's turn
 # [ ] 10. returns the values it rolled: dice 6, 6, 6, 4 return [6, 6, 6, 4]
 # [ ] 11. can win the game: score 95, a 6, and Ada has won
@@ -81,7 +81,7 @@ def test_hold_at_rolls_when_one_point_short_of_winning(game, strategy):
 def test_play_turn_rolls_until_the_limit_then_holds(game, fake_die, strategy):
     game.die = fake_die(6, 6, 6, 4)
 
-    play_turn(game, HoldAt(20))
+    play_turn(game, strategy)
 
     assert game.scores["Ada"] == 22
     assert game.player == "Bo"
