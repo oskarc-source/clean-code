@@ -101,6 +101,22 @@ From this bug I concluded a small error in the game logic can result in incorrec
 <!-- Test-driven development: red, green, refactor, and what it did to your code and the way you worked. -->
 
 ### What I did
+When working with TDD I learned how helpful Red-Green-Refactor is. I think it was interesting and instructive, that I gradually implemented tests and then added the functionality was way to move forward working with the code. However, as this was a new way for me to work as I am used to implementing the functionality first and then fix potential errors. But working more with this I appreciate the way of working as it builds the functionality of the game gradually. One big difference from working with this similar to exercise 4, is that now I actually use the tools. Fixtures and parametrization were used during the development of the tests, which helped a lot with less duplicated code.
+
+The test in my Red commit failed with: [IndexError: pop from empty list](https://github.com/oskarc-source/clean-code/commit/40fc535). The reason for this is that the player continued to roll even though the roll was 1.
+
+The same test in my Green commit passed: [Green: play_turn stops on a one](https://github.com/oskarc-source/clean-code/commit/a822d0a) because of the change in [computer.py](src/pig/computer.py).
+```python
+    def play_turn(game, strategy):
+    while strategy.wants_to_roll(game):
+        roll = game.roll()
+
+        if roll == 1:
+            return
+
+    game.hold()
+``` 
+Now `if roll == 1:` checks if the roll is 1, and if it rolled 1 it uses `return` to end the function.
 
 ### An open question
 
