@@ -13,7 +13,7 @@
 
 # play_turn
 # [x] 8. rolls until the strategy holds, then holds: dice 6, 6, 6, 4 give 22, and it is Bo's turn
-# [ ] 9. stops on a 1: dice 5, 1 give a score of 0, and it is Bo's turn
+# [x] 9. stops on a 1: dice 5, 1 give a score of 0, and it is Bo's turn
 # [ ] 10. returns the values it rolled: dice 6, 6, 6, 4 return [6, 6, 6, 4]
 # [ ] 11. can win the game: score 95, a 6, and Ada has won
 # [ ] 12. two computer players play a whole game to the end
@@ -94,3 +94,12 @@ def test_play_turn_stops_on_a_one(game, fake_die, strategy):
 
     assert game.scores["Ada"] == 0
     assert game.player == "Bo"
+
+
+@pytest.mark.xfail(strict=True, reason="play_turn does not return the rolled values yet")
+def test_play_turn_returns_the_rolled_values(game, fake_die, strategy):
+    game.die = fake_die(6, 6, 6, 4)
+    expected_rolls = [6, 6, 6, 4]
+    actual_rolls = play_turn(game, strategy)
+
+    assert actual_rolls == expected_rolls
