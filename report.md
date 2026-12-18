@@ -140,10 +140,45 @@ characterisation tests, seams, test doubles and monkeypatch.
 -->
 
 ### What I did
+At the beginning of the exercise, I noticed that the original code was very hard to test as it contained `input`, `print`, random dice rolls and global variables. `input()` was hard as it required manual input, `random.randint()` made it hard as it made dice rolls unpredictable. `print()` made it harder to control the result and the global variable `scores` created dependence between the functions.
+
+Before refactoring the production code, I wrote characterisation tests to study the program's existing behaviour. The test: [test_computer_loses_the_turn_total_when_rolling_a_one()](tests/pig_cli/test_characterisation.py). Found in commit: [Characterisation tests of the terminal game, through main()](https://github.com/oskarc-source/clean-code/commit/95cf987):
+
+```python
+    def test_computer_loses_the_turn_total_when_rolling_a_one(run):
+        output = run(["h"], [5, 1])
+
+        assert "The computer rolled a 1 and loses its turn total." in output
+        assert "You have 0, the computer 0." in output
+```
+Here the function `run()` uses monkeypatch, to control the player's answers and the dice rolls. It also uses capsys to catch the output. This made it possible to test the original code without having to change it.
+
+After writing the characterisation tests, I started refactoring the production code to improve its testability. First, I extracted the decisions into pure functions such as `is_hold()` and `computer_wants_to_roll()`. Then I used Dependency Injection to control the dice rolls, input and output. The global variable `scores` was a problem for the testability, so I removed it and passed `score` as a parameter and returned it from the function instead. After that I wrote new tests without monkeypatch and capsys. The test:  [test_rolling_a_one_loses_the_turn_total()](tests/pig_cli/test_play.py) was created after the refactoring.
+
+```python
+def test_rolling_a_one_loses_the_turn_total():
+    said = []
+
+    score = human_turn(10, roll=dice(5, 1), ask=answers("r", "r"), say=said.append)
+
+    assert score == 10
+    assert said == ["You rolled a 5.", "You rolled a 1 and lose your turn total."]
+```
+Here `dice()` and `answers()` work as stubs and provide values to the function. `said.append` works as a spy that collects the output. As the function is provided with predetermined values we can now compare the score to the function's return value. I also collect the output in a list called `said`, which allows me to check whether the output is correct. With this implementation, I no longer need to use monkeypatch or capsys in my unit tests.
+
+![Coverage after refactoring the terminal game](img/pig-cli-coverage-after.png)
+
+*Figure: Coverage results from running `uv run poe coverage`*
+
+Before refactoring the production code, I had achieved 100% coverage with 14 characterisation tests. After refactoring, I had created 19 additional tests while maintaining 100% coverage. So even though the coverage did not increase it became easier to isolate the functions and therefore easier to test their behaviour, output and returned values.
 
 ### An open question
+After refactoring the production code and writing new unit tests, I started wondering whether: Characterisation tests should be kept after refactoring when the code is covered by new unit tests?
+
+Characterisation tests help test the game as a whole, and can help cover parts of code that unit tests may miss. As these tests were written first we now have tested that the programs existing logic is behaving as expected. This can help preserve the existing game logic. Although there are benefits to keeping characterisation tests, it may also lead to multiple tests checking the same behaviour, which can be unnecessarily time-consuming. Writing more tests also increases the amount of maintenance required. They are sensitive to small changes, a small typo in a test of output leads to a failed test even though the game's logic is still working. A good example of this is step 6 of Exercise 6, where removing the word `a` from a dice roll message caused one of the 14 tests to fail.
 
 ### What I think now
+After completing this exercise, I believe that characterisation tests should be kept if they provide real value. When writing unit tests, it is important to consider what is already being tested to avoid unnecessary tests and save time. If the characterisation leads to a cleaner and more reliable test, there is no need to spend time implementing a unit test that tests the same behaviour. I think it is important to find a balance. In my opinion, there should be a balance between maintainability and reliability. If tests focus entirely on reliability, they may become time-consuming to maintain. However, insufficient attention to reliability may allow logic errors and bugs to go undetected. Reflecting on my own exercise, the unit tests alone achieved 77% coverage, but together with the characterisation tests the coverage went to 100%. This shows that my characterisation tests still provide value, as they cover parts of my code that the unit tests miss.
 
 ## 6 Clean code
 
