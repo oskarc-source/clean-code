@@ -6,6 +6,8 @@ It works, and it has tests. It was also written in a hurry, the night before the
 DELIVERY_FEE = 49
 FREE_DELIVERY_FROM = 300
 STUDENT_DISCOUNT = 0.1
+EXPENSIVE_EXTRA_PRICE = 25
+STANDARD_EXTRA_PRICE = 10
 
 
 def receipt(order, student, delivery):
@@ -19,9 +21,9 @@ def receipt(order, student, delivery):
 
         for extra in extras:
             if extra == "prosciutto" or extra == "bufala":
-                extras_total += 25
+                extras_total += EXPENSIVE_EXTRA_PRICE
             else:
-                extras_total += 10
+                extras_total += STANDARD_EXTRA_PRICE
 
         if size == "family":
             extras_total = extras_total * 2
