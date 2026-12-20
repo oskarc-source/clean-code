@@ -11,6 +11,9 @@ STANDARD_EXTRA_PRICE = 10
 SMALL_PIZZA_MULTIPLIER = 0.8
 FAMILY_PIZZA_MULTIPLIER = 2
 VAT_RATE = 0.12
+TEXT_WIDTH = 28
+PRICE_WIDTH = 8
+RECEIPT_WIDTH = TEXT_WIDTH + PRICE_WIDTH
 
 
 def receipt(order, student, delivery):
@@ -31,8 +34,8 @@ def receipt(order, student, delivery):
         if size == "family":
             extras_total = extras_total * FAMILY_PIZZA_MULTIPLIER
         lines.append(
-            (size.capitalize() + " " + pizza).ljust(28)
-            + f"{pizza_original_price + extras_total:8.2f}"
+            (size.capitalize() + " " + pizza).ljust(TEXT_WIDTH)
+            + f"{pizza_original_price + extras_total:{PRICE_WIDTH}.2f}"
         )
 
         if len(extras) > 0:
@@ -41,25 +44,27 @@ def receipt(order, student, delivery):
 
     total = subtotal
 
-    lines.append("-" * 36)
-    lines.append("Subtotal".ljust(28) + f"{subtotal:8.2f}")
+    lines.append("-" * RECEIPT_WIDTH)
+    lines.append("Subtotal".ljust(TEXT_WIDTH) + f"{subtotal:{PRICE_WIDTH}.2f}")
 
     # 10 % off for students
     if student and total > 0:
         discount = total * STUDENT_DISCOUNT
-        lines.append("Student discount".ljust(28) + f"{-discount:8.2f}")
+        lines.append("Student discount".ljust(TEXT_WIDTH) + f"{-discount:{PRICE_WIDTH}.2f}")
         total = total - discount
 
     if delivery:
         if total >= FREE_DELIVERY_FROM:
-            lines.append("Delivery".ljust(28) + f"{0:8.2f}")
+            lines.append("Delivery".ljust(TEXT_WIDTH) + f"{0:{PRICE_WIDTH}.2f}")
         else:
-            lines.append("Delivery".ljust(28) + f"{DELIVERY_FEE:8.2f}")
+            lines.append("Delivery".ljust(TEXT_WIDTH) + f"{DELIVERY_FEE:{PRICE_WIDTH}.2f}")
             total = total + DELIVERY_FEE
 
-    lines.append("=" * 36)
-    lines.append("Total".ljust(28) + f"{total:8.2f}")
-    lines.append("of which VAT".ljust(28) + f"{total - total / (1 + VAT_RATE):8.2f}")
+    lines.append("=" * RECEIPT_WIDTH)
+    lines.append("Total".ljust(TEXT_WIDTH) + f"{total:{PRICE_WIDTH}.2f}")
+    lines.append(
+        "of which VAT".ljust(TEXT_WIDTH) + f"{total - total / (1 + VAT_RATE):{PRICE_WIDTH}.2f}"
+    )
     return "\n".join(lines)
 
 
