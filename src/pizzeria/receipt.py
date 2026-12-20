@@ -7,7 +7,7 @@ It works, and it has tests. It was also written in a hurry, the night before the
 def receipt(order, student, delivery):
     """Return the receipt for an order, as text."""
     lines = []
-    total = 0
+    subtotal = 0
     # order is a list of (pizza, size, extras)
     for order_line in order:
         pizza_original_price = price(order_line[0], order_line[1])
@@ -25,9 +25,12 @@ def receipt(order, student, delivery):
         )
         if len(order_line[2]) > 0:
             lines.append("  + " + ", ".join(order_line[2]))
-        total = total + pizza_original_price + extras_total
+        subtotal += pizza_original_price + extras_total
+
+    total = subtotal
+
     lines.append("-" * 36)
-    lines.append("Subtotal".ljust(28) + f"{total:8.2f}")
+    lines.append("Subtotal".ljust(28) + f"{subtotal:8.2f}")
     # 10 % off for students and seniors
     if student and total > 0:
         discount = total * 0.1
