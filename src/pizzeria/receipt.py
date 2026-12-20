@@ -8,6 +8,8 @@ FREE_DELIVERY_FROM = 300
 STUDENT_DISCOUNT = 0.1
 EXPENSIVE_EXTRA_PRICE = 25
 STANDARD_EXTRA_PRICE = 10
+SMALL_PIZZA_MULTIPLIER = 0.8
+FAMILY_PIZZA_MULTIPLIER = 2
 
 
 def receipt(order, student, delivery):
@@ -26,7 +28,7 @@ def receipt(order, student, delivery):
                 extras_total += STANDARD_EXTRA_PRICE
 
         if size == "family":
-            extras_total = extras_total * 2
+            extras_total = extras_total * FAMILY_PIZZA_MULTIPLIER
         lines.append(
             (size.capitalize() + " " + pizza).ljust(28)
             + f"{pizza_original_price + extras_total:8.2f}"
@@ -73,7 +75,7 @@ def calculate_pizza_price(pizza, size):
     else:
         raise ValueError("No such pizza: " + pizza)
     if size == "small":
-        pizza_price = pizza_price * 0.8
+        pizza_price = pizza_price * SMALL_PIZZA_MULTIPLIER
     elif size == "family":
-        pizza_price = pizza_price * 2
+        pizza_price = pizza_price * FAMILY_PIZZA_MULTIPLIER
     return pizza_price
