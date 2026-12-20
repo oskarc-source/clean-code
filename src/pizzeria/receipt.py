@@ -3,6 +3,9 @@
 It works, and it has tests. It was also written in a hurry, the night before the opening.
 """
 
+DELIVERY_FEE = 49
+FREE_DELIVERY_FROM = 300
+
 
 def receipt(order, student, delivery):
     """Return the receipt for an order, as text."""
@@ -42,11 +45,11 @@ def receipt(order, student, delivery):
         total = total - discount
 
     if delivery:
-        if total >= 300:
+        if total >= FREE_DELIVERY_FROM:
             lines.append("Delivery".ljust(28) + f"{0:8.2f}")
         else:
-            lines.append("Delivery".ljust(28) + f"{49:8.2f}")
-            total = total + 49
+            lines.append("Delivery".ljust(28) + f"{DELIVERY_FEE:8.2f}")
+            total = total + DELIVERY_FEE
 
     lines.append("=" * 36)
     lines.append("Total".ljust(28) + f"{total:8.2f}")
