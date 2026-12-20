@@ -33,10 +33,7 @@ def receipt(order, student, delivery):
 
         if size == "family":
             extras_total = extras_total * FAMILY_PIZZA_MULTIPLIER
-        lines.append(
-            (size.capitalize() + " " + pizza).ljust(TEXT_WIDTH)
-            + f"{pizza_original_price + extras_total:{PRICE_WIDTH}.2f}"
-        )
+        lines.append(line(size.capitalize() + " " + pizza, pizza_original_price + extras_total))
 
         if len(extras) > 0:
             lines.append("  + " + ", ".join(extras))
@@ -45,26 +42,24 @@ def receipt(order, student, delivery):
     total = subtotal
 
     lines.append("-" * RECEIPT_WIDTH)
-    lines.append("Subtotal".ljust(TEXT_WIDTH) + f"{subtotal:{PRICE_WIDTH}.2f}")
+    lines.append(line("Subtotal", subtotal))
 
     # 10 % off for students
     if student and total > 0:
         discount = total * STUDENT_DISCOUNT
-        lines.append("Student discount".ljust(TEXT_WIDTH) + f"{-discount:{PRICE_WIDTH}.2f}")
+        lines.append(line("Student discount", -discount))
         total = total - discount
 
     if delivery:
         if total >= FREE_DELIVERY_FROM:
-            lines.append("Delivery".ljust(TEXT_WIDTH) + f"{0:{PRICE_WIDTH}.2f}")
+            lines.append(line("Delivery", 0))
         else:
-            lines.append("Delivery".ljust(TEXT_WIDTH) + f"{DELIVERY_FEE:{PRICE_WIDTH}.2f}")
+            lines.append(line("Delivery", DELIVERY_FEE))
             total = total + DELIVERY_FEE
 
     lines.append("=" * RECEIPT_WIDTH)
-    lines.append("Total".ljust(TEXT_WIDTH) + f"{total:{PRICE_WIDTH}.2f}")
-    lines.append(
-        "of which VAT".ljust(TEXT_WIDTH) + f"{total - total / (1 + VAT_RATE):{PRICE_WIDTH}.2f}"
-    )
+    lines.append(line("Total", total))
+    lines.append(line("of which VAT", total - total / (1 + VAT_RATE)))
     return "\n".join(lines)
 
 
@@ -85,3 +80,8 @@ def calculate_pizza_price(pizza, size):
     elif size == "family":
         pizza_price = pizza_price * FAMILY_PIZZA_MULTIPLIER
     return pizza_price
+
+
+def line(text, amount):
+    """Return a formatted receipt line."""
+    return text.ljust(TEXT_WIDTH) + f"{amount:{PRICE_WIDTH}.2f}"
