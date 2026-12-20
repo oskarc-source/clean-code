@@ -185,10 +185,37 @@ After completing this exercise, I believe that characterisation tests should be 
 <!-- Names, functions, structure, smells and refactorings: the code you made cleaner, and the rules you broke. -->
 
 ### What I did
+From the beginning I investigated the code for Pizzeria and tried to understand its logic, what the variable names represented and what the purpose of the numbers was. Before beginning the refactoring I documented the Code Smells, and then had a wide picture of how it worked and what needed to be changed. After running the program by `uv run python -m pizzeria` I understood that it worked and what the output looked like. I worked step by step trying to solve the identified issues, by testing and committing every small refactoring. When refactoring I tried to always remember its purpose, which is to change the internal code structure, without changing its observable behaviour.
+
+One of the most important refactorings was in my opinion the variable changes. Before refactoring the code in `receipt.py` had a lot of Mysterious Names which needed to be resolved. In commit: [Refactor: Rename Variable, the one-letter names in receipt()](https://github.com/oskarc-source/clean-code/commit/26a7eb8): I used Rename Variable to refactor the one-letter variables into meaningful and understandable names, which helped readability of the program. 
+
+Another important refactor was splitting up the responsibilities into different functions, as the method `receipt()` in `receipt.py` was a Long function with way too many responsibilities. The commit: [Refactor: Extract Function, calculate extras price](https://github.com/oskarc-source/clean-code/commit/7bfdbc7): shows how I used Extract Function to create the function [calculate_pizza_extras()](src/pizzeria/receipt.py) that created a responsibility within only this function. This helped achieve Single Responsibility Principle (SRP), readability and Separation of Concerns, now the function can be used in `receipt()` while the calculation logic remains in a separate function. 
+
+One last important refactor was the implementation of constant values. Before the refactoring, the code contained Magic Numbers, which was a problem because these hardcoded values did not clearly communicate their purpose. The commit: [Refactor: Replace Magic Literal, the delivery fee and free delivery limit](https://github.com/oskarc-source/clean-code/commit/804f484): shows that I used Replace Magic Literal to declare constant values to `DELIVERY_FEE` and `FREE_DELIVERY_FROM` and then assign their values to them. With these implemented I can now use them in multiple functions and methods without having to repeat numbers who are poorly documented. Clear names lead to better understanding of the program, and makes it easier to change already existing code if the delivery fee might change.
+
+The refactoring resulted in 19 small commits, two new tests were implemented increasing its total to 26 tests instead of 24. The original tests remained unchanged, and with the newly created tests all still passed. The refactoring lead to an improved internal structure.
+
+The changes can be seen by comparing the 07-before and 07-after tags. [Comparison before and after refactoring](https://github.com/oskarc-source/clean-code/compare/07-before...07-after).
 
 ### An open question
+When refactoring in Exercise 7 using Extract Functions I split the function `receipt()` into several smaller functions, but there was a balance of what responsibility the function `receipt()` should still have. This made me question: When should a developer stop refactoring?
+
+Refactoring a function with too many responsibilities into smaller functions can improve adherence to SRP, as each function has a clear responsibility. It leads to better readability, and is easier to maintain. Separated responsibilities makes it easier to locate and write potential changes in the code. These benefits became clear to me after refactoring the program in Exercise 7.
+
+Despite these positive factors, there are still things to keep in mind when refactoring. If you create too many small functions, it can instead lead to decreasing the readability. The developer needs to navigate between different functions to be able to understand simple logic. The creation of many functions may be time consuming and can introduce new bugs. These factors came to mind when refactoring the Pizzeria program, I found it hard to know when the refactoring was not needed anymore and found it easy to leave out all code that was not the `receipt()` functions responsibility. One clear example of this found in [receipt()](src/pizzeria/receipt.py):
+```python
+if student and total > 0:
+    discount = total * STUDENT_DISCOUNT
+    lines.append(line("Student discount", -discount))
+    total = total - discount
+```
+Here I wondered if the discount given to a student should have its own function where it is calculated. I concluded with not creating a function for this as it would only complicate a code that is easily understandable, as this could lead to Overengineering. Implementing a function to this example would not, in my opinion, increase the readability of the program as it already is clear in the code what it does. 
 
 ### What I think now
+After working with Exercise 7, I have realised that refactoring is not only about removing Code Smells, but also about understanding when a change actually improves the quality of the code. The importance is not how many lines of code the program is, as fewer lines do not automatically mean better code. This is also an example from this Exercise as the original code was fewer lines than the final code, but with much more quality. The purpose of refactoring is to improve a program's internal structure without changing the observable behaviour. It gives a clear structure to the program, and saves time when needing to modify the code. When refactoring you need to take into consideration of when its actually needed. Too much refactoring may lead to Overengineering and as shown in the code example above, small clear lines of code could risk of decreasing the readability instead. The tests are very important when refactoring, as they control that the program's tested behaviour remains unchanged. A refactoring without well-designed tests could risk with unwanted behaviour.
+
+I would stop refactoring when the code is understandable and has clear responsibilities, when further changes do not result in any significant improvement, or when the cost and risk exceed the expected benefit.
+
 
 ## 7 Metrics
 
