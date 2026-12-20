@@ -5,6 +5,7 @@ It works, and it has tests. It was also written in a hurry, the night before the
 
 DELIVERY_FEE = 49
 FREE_DELIVERY_FROM = 300
+STUDENT_DISCOUNT = 0.1
 
 
 def receipt(order, student, delivery):
@@ -40,7 +41,7 @@ def receipt(order, student, delivery):
 
     # 10 % off for students
     if student and total > 0:
-        discount = total * 0.1
+        discount = total * STUDENT_DISCOUNT
         lines.append("Student discount".ljust(28) + f"{-discount:8.2f}")
         total = total - discount
 
