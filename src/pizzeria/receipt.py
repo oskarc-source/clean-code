@@ -23,6 +23,12 @@ MENU = {
     "quattro stagioni": 115,
 }
 
+PIZZA_SIZE_MULTIPLIER = {
+    "small": SMALL_PIZZA_MULTIPLIER,
+    "normal": 1,
+    "family": FAMILY_PIZZA_MULTIPLIER,
+}
+
 
 def receipt(order, student, delivery):
     """Return the receipt for an order, as text."""
@@ -78,21 +84,7 @@ def calculate_pizza_price(pizza, size):
         raise ValueError("No such pizza: " + pizza)
 
     pizza_price = MENU[pizza]
-
-    if pizza == "margherita":
-        pizza_price = 85
-    elif pizza == "vesuvio" or pizza == "funghi":
-        pizza_price = 95
-    elif pizza == "capricciosa":
-        pizza_price = 105
-    elif pizza == "quattro stagioni":
-        pizza_price = 115
-    else:
-        raise ValueError("No such pizza: " + pizza)
-    if size == "small":
-        pizza_price = pizza_price * SMALL_PIZZA_MULTIPLIER
-    elif size == "family":
-        pizza_price = pizza_price * FAMILY_PIZZA_MULTIPLIER
+    pizza_price *= PIZZA_SIZE_MULTIPLIER.get(size, 1)
     return pizza_price
 
 
