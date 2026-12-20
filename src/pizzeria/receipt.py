@@ -63,7 +63,7 @@ def receipt(order, student, delivery):
 
     lines.append("=" * RECEIPT_WIDTH)
     lines.append(line("Total", total))
-    lines.append(line("of which VAT", total - total / (1 + VAT_RATE)))
+    lines.append(line("of which VAT", calculate_vat(total)))
     return "\n".join(lines)
 
 
@@ -79,6 +79,7 @@ def calculate_pizza_price(pizza, size):
 
 
 def calculate_pizza_extras(extras, size):
+    """Return the total price for a pizza's extra toppings."""
     extras_total = 0
 
     for extra in extras:
@@ -94,10 +95,16 @@ def calculate_pizza_extras(extras, size):
 
 
 def calculate_delivery_fee(total):
+    """Return the delivery fee based on the order total."""
     if total >= FREE_DELIVERY_FROM:
         return 0
     else:
         return DELIVERY_FEE
+
+
+def calculate_vat(total):
+    """Return the VAT amount included in the total price."""
+    return total - total / (1 + VAT_RATE)
 
 
 def line(text, amount):
