@@ -15,6 +15,14 @@ TEXT_WIDTH = 28
 PRICE_WIDTH = 8
 RECEIPT_WIDTH = TEXT_WIDTH + PRICE_WIDTH
 
+MENU = {
+    "margherita": 85,
+    "vesuvio": 95,
+    "funghi": 95,
+    "capricciosa": 105,
+    "quattro stagioni": 115,
+}
+
 
 def receipt(order, student, delivery):
     """Return the receipt for an order, as text."""
@@ -65,6 +73,12 @@ def receipt(order, student, delivery):
 
 def calculate_pizza_price(pizza, size):
     """Return the price of a pizza."""
+
+    if pizza not in MENU:
+        raise ValueError("No such pizza: " + pizza)
+
+    pizza_price = MENU[pizza]
+
     if pizza == "margherita":
         pizza_price = 85
     elif pizza == "vesuvio" or pizza == "funghi":
