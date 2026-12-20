@@ -10,6 +10,7 @@ EXPENSIVE_EXTRA_PRICE = 25
 STANDARD_EXTRA_PRICE = 10
 SMALL_PIZZA_MULTIPLIER = 0.8
 FAMILY_PIZZA_MULTIPLIER = 2
+VAT_RATE = 0.12
 
 
 def receipt(order, student, delivery):
@@ -58,7 +59,7 @@ def receipt(order, student, delivery):
 
     lines.append("=" * 36)
     lines.append("Total".ljust(28) + f"{total:8.2f}")
-    lines.append("of which VAT".ljust(28) + f"{total - total / 1.12:8.2f}")
+    lines.append("of which VAT".ljust(28) + f"{total - total / (1 + VAT_RATE):8.2f}")
     return "\n".join(lines)
 
 
