@@ -161,3 +161,16 @@ def test_the_total_includes_12_percent_vat():
 
     assert line("Total", 190) in text
     assert line("of which VAT", 190 - 190 / 1.12) in text
+
+
+@pytest.mark.parametrize(
+    ("size", "price"),
+    [
+        ("medium", 85),
+        ("Small", 85),
+    ],
+)
+def test_pizza_sizes_with_same_price(size, price):
+    text = receipt([("margherita", size, [])], student=False, delivery=False)
+
+    assert line(f"{size.capitalize()} margherita", price) in text
