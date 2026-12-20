@@ -57,16 +57,25 @@ def receipt(order, student, delivery):
         total = total - discount
 
     if delivery:
-        if total >= FREE_DELIVERY_FROM:
-            lines.append(line("Delivery", 0))
-        else:
-            lines.append(line("Delivery", DELIVERY_FEE))
-            total = total + DELIVERY_FEE
+        delivery_fee = calculate_delivery_fee(total)
+        lines.append(line("Delivery", delivery_fee))
+        total = total + delivery_fee
 
     lines.append("=" * RECEIPT_WIDTH)
     lines.append(line("Total", total))
     lines.append(line("of which VAT", total - total / (1 + VAT_RATE)))
     return "\n".join(lines)
+
+
+def calculate_pizza_price(pizza, size):
+    """Return the price of a pizza."""
+
+    if pizza not in MENU:
+        raise ValueError("No such pizza: " + pizza)
+
+    pizza_price = MENU[pizza]
+    pizza_price *= PIZZA_SIZE_MULTIPLIER.get(size, 1)
+    return pizza_price
 
 
 def calculate_pizza_extras(extras, size):
@@ -84,15 +93,11 @@ def calculate_pizza_extras(extras, size):
     return extras_total
 
 
-def calculate_pizza_price(pizza, size):
-    """Return the price of a pizza."""
-
-    if pizza not in MENU:
-        raise ValueError("No such pizza: " + pizza)
-
-    pizza_price = MENU[pizza]
-    pizza_price *= PIZZA_SIZE_MULTIPLIER.get(size, 1)
-    return pizza_price
+def calculate_delivery_fee(total):
+    if total >= FREE_DELIVERY_FROM:
+        return 0
+    else:
+        return DELIVERY_FEE
 
 
 def line(text, amount):
