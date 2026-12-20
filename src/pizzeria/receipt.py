@@ -6,40 +6,43 @@ It works, and it has tests. It was also written in a hurry, the night before the
 
 def receipt(order, student, delivery):
     """Return the receipt for an order, as text."""
-    r = []
-    t = 0
+    lines = []
+    total = 0
     # order is a list of (pizza, size, extras)
-    for o in order:
-        p = price(o[0], o[1])
-        e = 0
-        for x in o[2]:
-            if x == "prosciutto" or x == "bufala":
-                e += 25
+    for order_line in order:
+        pizza_original_price = price(order_line[0], order_line[1])
+        extras_total = 0
+        for extras in order_line[2]:
+            if extras == "prosciutto" or extras == "bufala":
+                extras_total += 25
             else:
-                e += 10
-        if o[1] == "family":
-            e = e * 2
-        r.append((o[1].capitalize() + " " + o[0]).ljust(28) + f"{p + e:8.2f}")
-        if len(o[2]) > 0:
-            r.append("  + " + ", ".join(o[2]))
-        t = t + p + e
-    r.append("-" * 36)
-    r.append("Subtotal".ljust(28) + f"{t:8.2f}")
+                extras_total += 10
+        if order_line[1] == "family":
+            extras_total = extras_total * 2
+        lines.append(
+            (order_line[1].capitalize() + " " + order_line[0]).ljust(28)
+            + f"{pizza_original_price + extras_total:8.2f}"
+        )
+        if len(order_line[2]) > 0:
+            lines.append("  + " + ", ".join(order_line[2]))
+        total = total + pizza_original_price + extras_total
+    lines.append("-" * 36)
+    lines.append("Subtotal".ljust(28) + f"{total:8.2f}")
     # 10 % off for students and seniors
-    if student and t > 0:
-        d = t * 0.1
-        r.append("Student discount".ljust(28) + f"{-d:8.2f}")
-        t = t - d
+    if student and total > 0:
+        discount = total * 0.1
+        lines.append("Student discount".ljust(28) + f"{-discount:8.2f}")
+        total = total - discount
     if delivery:
-        if t >= 300:
-            r.append("Delivery".ljust(28) + f"{0:8.2f}")
+        if total >= 300:
+            lines.append("Delivery".ljust(28) + f"{0:8.2f}")
         else:
-            r.append("Delivery".ljust(28) + f"{49:8.2f}")
-            t = t + 49
-    r.append("=" * 36)
-    r.append("Total".ljust(28) + f"{t:8.2f}")
-    r.append("of which VAT".ljust(28) + f"{t - t / 1.12:8.2f}")
-    return "\n".join(r)
+            lines.append("Delivery".ljust(28) + f"{49:8.2f}")
+            total = total + 49
+    lines.append("=" * 36)
+    lines.append("Total".ljust(28) + f"{total:8.2f}")
+    lines.append("of which VAT".ljust(28) + f"{total - total / 1.12:8.2f}")
+    return "\n".join(lines)
 
 
 def price(n, s):
