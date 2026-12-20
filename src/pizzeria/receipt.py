@@ -39,11 +39,10 @@ def receipt(order, student, delivery):
         pizza_original_price = calculate_pizza_price(pizza, size)
         extras_total = calculate_pizza_extras(extras, size)
 
-        lines.append(line(size.capitalize() + " " + pizza, pizza_original_price + extras_total))
+        pizza_total = pizza_original_price + extras_total
+        lines.extend(format_pizza_lines(pizza, size, extras, pizza_total))
 
-        if len(extras) > 0:
-            lines.append("  + " + ", ".join(extras))
-        subtotal += pizza_original_price + extras_total
+        subtotal += pizza_total
 
     total = subtotal
 
@@ -105,6 +104,18 @@ def calculate_delivery_fee(total):
 def calculate_vat(total):
     """Return the VAT amount included in the total price."""
     return total - total / (1 + VAT_RATE)
+
+
+def format_pizza_lines(pizza, size, extras, pizza_total):
+    """Return formatted receipt lines for a pizza and its extras."""
+    lines = []
+
+    lines.append(line(size.capitalize() + " " + pizza, pizza_total))
+
+    if len(extras) > 0:
+        lines.append("  + " + ", ".join(extras))
+
+    return lines
 
 
 def line(text, amount):
