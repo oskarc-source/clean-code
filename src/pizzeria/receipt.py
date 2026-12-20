@@ -37,16 +37,8 @@ def receipt(order, student, delivery):
 
     for pizza, size, extras in order:
         pizza_original_price = calculate_pizza_price(pizza, size)
-        extras_total = 0
+        extras_total = calculate_pizza_extras(extras, size)
 
-        for extra in extras:
-            if extra == "prosciutto" or extra == "bufala":
-                extras_total += EXPENSIVE_EXTRA_PRICE
-            else:
-                extras_total += STANDARD_EXTRA_PRICE
-
-        if size == "family":
-            extras_total = extras_total * FAMILY_PIZZA_MULTIPLIER
         lines.append(line(size.capitalize() + " " + pizza, pizza_original_price + extras_total))
 
         if len(extras) > 0:
@@ -75,6 +67,21 @@ def receipt(order, student, delivery):
     lines.append(line("Total", total))
     lines.append(line("of which VAT", total - total / (1 + VAT_RATE)))
     return "\n".join(lines)
+
+
+def calculate_pizza_extras(extras, size):
+    extras_total = 0
+
+    for extra in extras:
+        if extra == "prosciutto" or extra == "bufala":
+            extras_total += EXPENSIVE_EXTRA_PRICE
+        else:
+            extras_total += STANDARD_EXTRA_PRICE
+
+    if size == "family":
+        extras_total = extras_total * FAMILY_PIZZA_MULTIPLIER
+
+    return extras_total
 
 
 def calculate_pizza_price(pizza, size):
