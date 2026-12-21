@@ -1,0 +1,95 @@
+src\pizzeria\receipt.py
+    F 33:0 receipt - A (5)
+    F 80:0 calculate_pizza_extras - A (5)
+    F 69:0 calculate_pizza_price - A (2)
+    F 96:0 calculate_delivery_fee - A (2)
+    F 109:0 format_pizza_lines - A (2)
+    F 104:0 calculate_vat - A (1)
+    F 121:0 line - A (1)
+
+7 blocks (classes, functions, methods) analyzed.
+Average complexity: A (2.5714285714285716)
+src\pizzeria\receipt.py - A (51.16)
+src\pizzeria\__init__.py - A (100.00)
+src\pizzeria\__main__.py - A (79.74)
+src\pizzeria\receipt.py
+    LOC: 123
+    LLOC: 79
+    SLOC: 78
+    Comments: 1
+    Single comments: 8
+    Multi: 3
+    Blank: 34
+    - Comment Stats
+        (C % L): 1%
+        (C % S): 1%
+        (C + M % L): 3%
+src\pizzeria\__init__.py
+    LOC: 1
+    LLOC: 1
+    SLOC: 0
+    Comments: 0
+    Single comments: 1
+    Multi: 0
+    Blank: 0
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 0%
+src\pizzeria\__main__.py
+    LOC: 11
+    LLOC: 5
+    SLOC: 8
+    Comments: 0
+    Single comments: 1
+    Multi: 0
+    Blank: 2
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 0%
+** Total **
+    LOC: 135
+    LLOC: 85
+    SLOC: 86
+    Comments: 1
+    Single comments: 10
+    Multi: 3
+    Blank: 36
+    - Comment Stats
+        (C % L): 1%
+        (C % S): 1%
+        (C + M % L): 3%
+────────────────────────────────── complexipy ──────────────────────────────────
+//?/C:/Users/oskar/Datasystemutvecklingsprogrammet/Methods for Sustainable Programming/clean-code/src/pizzeria/receipt.py
+    calculate_vat 0  ✅  PASSED  
+    line 0  ✅  PASSED  
+    calculate_pizza_price 1  ✅  PASSED  
+    format_pizza_lines 1  ✅  PASSED  
+    calculate_delivery_fee 2  ✅  PASSED  
+    receipt 4  ✅  PASSED  
+    calculate_pizza_extras 6  ✅  PASSED  
+
+All functions are within the allowed complexity.
+───────────────────────────── Analysis completed! ──────────────────────────────
+All checks passed!
+============================= test session starts =============================
+platform win32 -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\oskar\Datasystemutvecklingsprogrammet\Methods for Sustainable Programming\clean-code
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collected 26 items
+
+tests\pizzeria\test_receipt.py ..........................                [100%]
+
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.13.18-final-0 _______________
+
+Name                       Stmts   Miss Branch BrPart  Cover
+------------------------------------------------------------
+src\pizzeria\__init__.py       0      0      0      0   100%
+src\pizzeria\__main__.py       4      4      2      0     0%
+src\pizzeria\receipt.py       66      0     18      0   100%
+------------------------------------------------------------
+TOTAL                         70      4     20      0    93%
+============================= 26 passed in 0.18s ==============================

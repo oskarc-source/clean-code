@@ -222,10 +222,30 @@ I would stop refactoring when the code is understandable and has clear responsib
 <!-- The numbers from ruff, radon, complexipy and coverage: what they showed, and what they did not. -->
 
 ### What I did
+I began measuring the Pizzeria code before and after the refactoring. After looking at the measurments collected in [07-before.txt](metrics/07-before.txt) and [07-after.txt](metrics/07-after.txt) I put together the results in the table found in [07.md](metrics/07.md) and investigated the differences found between the two versions. Here, I found that the Maintainability Index decreased from 58.05 in 07-before to 51.16 in the 07-after version, even though the code had been improved. This made me question how the metrics are actually calculated, and helped me realize that these numbers should be used as a guiding tool rather than a definitive measure of code quality.
+
+
+After I was done investigating I ran the three experiments given from Exercise 8. These experiments gave me a clear picture of its limits. In experiment one, after changing the variable `total` to `t` and then running `measure` it resulted with no difference at all. Even though the readability had decreased for a human trying to understand it, the measurments did not account for this.
+
+In experiment 2, I removed the `assert` from the tests by the command `sed -i 's/^\( *\)assert /\1/' tests/pizzeria/test_receipt.py` and it resulted with still all 26 tests passed and 100% coverage in `receipt.py`.
+
+The last experiment, was making Ruff more strict in its controls. By running the command `uv run ruff check --select ALL --statistics src/pizzeria` Ruff was given more rules to follow and it resulted with 31 errors.
+
+![Ruff warning results.](img/pizzeria_ruff_strict_warning.png)
+
+*Figure: Ruff warnings, resulted with 31 found errors.*
 
 ### An open question
+After recieving the results from the 07-after and realizing that the Maintainability Index was worse than before, I wondered: What should developers look at when quality metrics send mixed signals?
+
+In my opinion, when metrics contradict each other, developers should look beyond the individual results and consider yourself what the metric actually measure and how readable the code is in practise. For example, in experiment 1 the variable change gave the same Cognitive Complexity result even though it was harder for humans to read. Comparing the Cognitive Complexity and the Cyclomatic Complexity from before and after gaves me a clear picture that the refactoring worked as this is what the tools actually measure. But as Maintainability Index was lower it is important to understand what this measurment actually covers. Even though it was lower in result it covers different factors compared to other measurements, such as how many lines of code or comments written in the program. So when creating more functions and adding more lines of code, together with removing comments may have been the reason for the result. 
+
+I think that you should not blindly trust the numbers these measurements give in results, as they may not give an accurate representation of the programs code. As mentioned before in the experiments, it is also easy to manipulate these tests. Which is another reason to use these measurements as a guide togehter with you own reflections.
+
+The measurements are however a great tool to use when developing, as they give continuous feedback on your code and what may be needed to be improved. They can also be used as a tool of balance if two developers do not agree however the code is easily read or not, where the results may be used in the discussion of its readability. In case of the developer missing problems, the measurements may be a good tool to use to locate the problem.
 
 ### What I think now
+After working with Exercise 8, I now have a better understanding of how the metrics actually work. This insight has changed my opinion of how I interpret their results from them. The experiments were incredibly interesting and made me realize that the numbers shown in the results are not everything. In the future, I will use them as a guide but not as the sole basis for decisions as they may not represent the whole picture. When working with the measurements I think it is important to look at what each metric actually measures. A lower score for one metric may not necessarily mean lower code quality. 
 
 ## 8 Teamwork in Assignment 2
 

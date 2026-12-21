@@ -1,0 +1,83 @@
+src\pizzeria\receipt.py
+    F 7:0 receipt - C (11)
+    F 45:0 price - B (8)
+
+2 blocks (classes, functions, methods) analyzed.
+Average complexity: B (9.5)
+src\pizzeria\receipt.py - A (58.05)
+src\pizzeria\__init__.py - A (100.00)
+src\pizzeria\__main__.py - A (79.74)
+src\pizzeria\receipt.py
+    LOC: 62
+    LLOC: 59
+    SLOC: 49
+    Comments: 3
+    Single comments: 5
+    Multi: 3
+    Blank: 5
+    - Comment Stats
+        (C % L): 5%
+        (C % S): 6%
+        (C + M % L): 10%
+src\pizzeria\__init__.py
+    LOC: 1
+    LLOC: 1
+    SLOC: 0
+    Comments: 0
+    Single comments: 1
+    Multi: 0
+    Blank: 0
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 0%
+src\pizzeria\__main__.py
+    LOC: 11
+    LLOC: 5
+    SLOC: 8
+    Comments: 0
+    Single comments: 1
+    Multi: 0
+    Blank: 2
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 0%
+** Total **
+    LOC: 74
+    LLOC: 65
+    SLOC: 57
+    Comments: 3
+    Single comments: 7
+    Multi: 3
+    Blank: 7
+    - Comment Stats
+        (C % L): 4%
+        (C % S): 5%
+        (C + M % L): 8%
+────────────────────────────────── complexipy ──────────────────────────────────
+//?/C:/Users/oskar/Datasystemutvecklingsprogrammet/Methods for Sustainable Programming/clean-code/src/pizzeria/receipt.py
+    price 8  ✅  PASSED  
+    receipt 18 (last: 4, Δ = +14)  ❌  FAILED  
+───────────────────────────── Analysis completed! ──────────────────────────────
+All checks passed!
+============================= test session starts =============================
+platform win32 -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\oskar\Datasystemutvecklingsprogrammet\Methods for Sustainable Programming\clean-code
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collected 24 items
+
+tests\pizzeria\test_receipt.py ........................                  [100%]
+
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.13.18-final-0 _______________
+
+Name                       Stmts   Miss Branch BrPart  Cover
+------------------------------------------------------------
+src\pizzeria\__init__.py       0      0      0      0   100%
+src\pizzeria\__main__.py       4      4      2      0     0%
+src\pizzeria\receipt.py       46      0     28      0   100%
+------------------------------------------------------------
+TOTAL                         50      4     30      0    92%
+============================= 24 passed in 0.15s ==============================
