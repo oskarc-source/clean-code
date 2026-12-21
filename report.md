@@ -261,6 +261,29 @@ A small refactoring of your own, in this repo: the code before, the tests you pu
 the code after, measured before and after. Link the commits, and the tags before and after.
 -->
 
+### Hard-to-test code
+| Problem | Location | Current testing workaround | Possible seam |
+| --- | --- | --- | --- |
+| `Global variables` | `load()` (line 20), `ask()` (line 45), `play()` (line 85) | Reset global variables before each test using a `fixture` or `monkeypatch`. | Replace global variables with parameters and return values. |
+| `input()` | `ask()` line (54, 63, 65), `play()` line (94, 99), `main()` line (138) | Use `monkeypatch` to simulate user input. | Dependency Injection – Inject an input function. |
+| `print()`  | `ask()` line(46, 47, 48, 52, 62, 78, 81), `play()` line (91, 92, 93, 98, 107, 109, 110, 112, 114, 116, 118, 120, 121, 124, 125), `main()` line (139) | Use `capsys` to verify output. | Dependency Injection – Inject an output function. |
+| `random`  | `ask()` line (50, 59), `play()` line (101) | Use `monkeypatch` to control `random.shuffle()` and `random.sample()`. | Dependency Injection – Inject a random generator. |
+| `time.time()`  | `ask()` line (53, 66), `play()` line (103, 106) | Use `monkeypatch` to return predictable values. | Dependency Injection – inject a clock function. |
+| `date.today()`  | `save()` line (36) | Use `monkeypatch` to return predictable values. | Dependency Injection – inject a date function. |
+| `JSON file management`  | `load()` line (22), `get_hs()` line (30), `save()` line (40) | Use `fixture` and `monkeypatch` to handle the filemanagment. | Replace the hardcoded file path with a function parameter and return the file content when reading. |
+
+### Code Smells
+| Code Smell | Location | Description | Possible refactoring |
+| --- | --- | --- | --- |
+| Long Function | `ask()` line (44-81), `play()` line (84-125) | Functions with too many responsibilities. | Extract Function |
+| Duplicated Code | `ask()` line (51-52, 61-62) | Code with the same functionality being repeated. | Extract Function |
+| Magic Numbers | Throughout `quiz.py`, mainly in `ask()` and `play()`. | Hardcoded numbers without explanation. | Replace Magic Literal  |
+| Mysterious Name | Throughout `quiz.py`, all functions except `main()`. | Unclear variable names, hard to understand without knowing the logic. | Rename Variable |
+| Global State | `load()` (line 20), `ask()` (line 45), `play()` (line 85) | The functions share global variables like score and streak, making tests unpredictable unless they are reset before each test. | Replace with parameters and return values |
+| Dead Code | `old_bonus` (line 128-132) | Code that is never used in the program. | Remove Dead Code |
+
+
+
 ## 10 The whole quiz
 
 <!--
