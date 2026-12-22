@@ -261,7 +261,7 @@ A small refactoring of your own, in this repo: the code before, the tests you pu
 the code after, measured before and after. Link the commits, and the tags before and after.
 -->
 
-### Hard-to-test code
+### 1. Hard-to-test code
 | Problem | Location | Current testing workaround | Possible seam |
 | --- | --- | --- | --- |
 | `Global variables` | `load()` (line 20), `ask()` (line 45), `play()` (line 85) | Reset global variables before each test using a `fixture` or `monkeypatch`. | Replace global variables with parameters and return values. |
@@ -272,7 +272,7 @@ the code after, measured before and after. Link the commits, and the tags before
 | `date.today()`  | `save()` line (36) | Use `monkeypatch` to return predictable values. | Dependency Injection – inject a date function. |
 | `JSON file management`  | `load()` line (22), `get_hs()` line (30), `save()` line (40) | Use `fixture` and `monkeypatch` to handle the filemanagment. | Replace the hardcoded file path with a function parameter and return the file content when reading. |
 
-### Code Smells
+### 2. Code Smells
 | Code Smell | Location | Description | Possible refactoring |
 | --- | --- | --- | --- |
 | Long Function | `ask()` line (44-81), `play()` line (84-125) | Functions with too many responsibilities. | Extract Function |
@@ -282,6 +282,36 @@ the code after, measured before and after. Link the commits, and the tags before
 | Global State | `load()` (line 20), `ask()` (line 45), `play()` (line 85) | The functions share global variables like score and streak, making tests unpredictable unless they are reset before each test. | Replace with parameters and return values |
 | Dead Code | `old_bonus` (line 128-132) | Code that is never used in the program. | Remove Dead Code |
 
+### 3. Baseline measurements
+| Measure | a3-before | a3-after |
+|---|---:|---:|
+| Functions | 7 | - |
+| Highest cyclomatic complexity (function) | 13 (`play()` and `ask()`) | - |
+| Average cyclomatic complexity | 5 | - |
+| Highest cognitive complexity (function) | 15 (`ask()`) | - |
+| Maintainability index, `quiz.py` | 44.56 | - |
+| Lines of code (SLOC), `quiz.py` | 117 | - |
+| Number of quiz tests | 0 | - |
+| Test coverage | N/A | - |
+| Ruff warnings | 0 | - |
+*Table: measurment results from running command, `measure > metrics/a3-before.txt 2>&1`*
+Results from table collected from: [a3-before.txt](metrics/a3-before.txt).
+
+Before any changes or refactoring were made to the original code, reached in tag: [a3-before](https://github.com/oskarc-source/clean-code/releases/tag/a3-before), baseline measurments were made to check the current codes quality, complexity and test coverage. These values can be used as a reference to later be able to verify whenether the refactoring actually made any measured differences.
+
+Tools used were Radon to be able to measure Cyclomatic complexity, SLOC (count lines of code), measure maintainabilty. Complexipy to measure, Cognitive complexity. Ruff was used to decect linting violations. Another tool was pytest used to run automated tests and pytest-cov to measure the test coverage.
+
+The reason why Test coverage in the table in a3-before resulted with N/A is because no tests ran the quiz code which meant that it could not capture any coverage data.
+
+### 4. Characterisation tests
+The purpose of these tests were to create and run them before the refactoring begins. This to be able to investigate how the program actually works right now. The purpose of refactoring is to improve the internal structure without changing its behaviour. Even though bugs were discovered during the tests it is important to not directly fix these without implementing the tests first. Refactoring before may lead to more bugs, or change functionality that other parts of the program may rely on.
+
+To be able to test the quiz the fixture `play()` was used, which simulates a complete quiz round by giving predefined values. `pytest` fixtures were used, such as `monkeypatch` to replace `sys.stdin` with `io.StringIO`, control random such as `random.shuffle` to get predictable results and to control `time.time()` to make the calculation of the points predictable. `tmp_path` was also used to create an isolated, temporary directory so that reading and writing to the file `highscores.json` could be tested without risking the actual file. `capsys` was used to capture all output from `print()` which is then returned in function `play()` and be verified in the tests.
+
+The first test played a round in the category `python` with 5 correct answers, which were verified by `assert`. The outputs from the quiz were verified, by controlling the selected output in the steps of the quiz. The test also verified that data such as the players name, score and category was correcly saved in the `highscores.json` file. To be able to tell if the tests actually worked a small change was made in the original code, where the bonus points were increased from `5` to `6`. The test immediately failed, which proved that the test discovered the change of the bonus points. After restoring the bonus points back to its original code, the test resulted with 70% coverage in `quiz.py`.
+
+![Quiz coverage after the first characterisation test](img/quiz-coverage-first-test.png)
+*Figure: Quiz coverage after the first characterisation test.*
 
 
 ## 10 The whole quiz
