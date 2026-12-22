@@ -1,0 +1,100 @@
+src\quiz\quiz.py
+    F 44:0 ask - C (13)
+    F 84:0 play - C (13)
+    F 135:0 main - A (3)
+    F 25:0 get_hs - A (2)
+    F 128:0 old_bonus - A (2)
+    F 19:0 load - A (1)
+    F 34:0 save - A (1)
+
+7 blocks (classes, functions, methods) analyzed.
+Average complexity: A (5.0)
+src\quiz\quiz.py - A (44.56)
+src\quiz\__init__.py - A (100.00)
+src\quiz\__main__.py - A (81.86)
+src\quiz\quiz.py
+    LOC: 140
+    LLOC: 125
+    SLOC: 117
+    Comments: 4
+    Single comments: 3
+    Multi: 3
+    Blank: 17
+    - Comment Stats
+        (C % L): 3%
+        (C % S): 3%
+        (C + M % L): 5%
+src\quiz\__init__.py
+    LOC: 1
+    LLOC: 1
+    SLOC: 0
+    Comments: 0
+    Single comments: 1
+    Multi: 0
+    Blank: 0
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 0%
+src\quiz\__main__.py
+    LOC: 6
+    LLOC: 4
+    SLOC: 3
+    Comments: 0
+    Single comments: 1
+    Multi: 0
+    Blank: 2
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 0%
+** Total **
+    LOC: 147
+    LLOC: 130
+    SLOC: 120
+    Comments: 4
+    Single comments: 5
+    Multi: 3
+    Blank: 19
+    - Comment Stats
+        (C % L): 3%
+        (C % S): 3%
+        (C + M % L): 5%
+────────────────────────────────── complexipy ──────────────────────────────────
+//?/C:/Users/oskar/Datasystemutvecklingsprogrammet/Methods for Sustainable Programming/clean-code/src/quiz/quiz.py
+    load 0  ✅  PASSED  
+    save 0  ✅  PASSED  
+    get_hs 1  ✅  PASSED  
+    old_bonus 1  ✅  PASSED  
+    main 3  ✅  PASSED  
+    play 9  ✅  PASSED  
+    ask 15  ✅  PASSED  
+
+All functions are within the allowed complexity.
+───────────────────────────── Analysis completed! ──────────────────────────────
+All checks passed!
+============================= test session starts =============================
+platform win32 -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\oskar\Datasystemutvecklingsprogrammet\Methods for Sustainable Programming\clean-code
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collected 107 items
+
+tests\dice\test_dice.py ........                                         [  7%]
+tests\pig\test_computer.py .............                                 [ 19%]
+tests\pig\test_game.py ...........................                       [ 44%]
+tests\pig_cli\test_characterisation.py ..............                    [ 57%]
+tests\pig_cli\test_play.py ...................                           [ 75%]
+tests\pizzeria\test_receipt.py ..........................C:\Users\oskar\Datasystemutvecklingsprogrammet\Methods for Sustainable Programming\clean-code\.venv\Lib\site-packages\coverage\inorout.py:560: CoverageWarning: Module quiz was never imported. (module-not-imported); see https://coverage.readthedocs.io/en/7.17.3/messages.html#warning-module-not-imported
+  self.warn(f"Module {pkg} was never imported.", slug="module-not-imported")
+C:\Users\oskar\Datasystemutvecklingsprogrammet\Methods for Sustainable Programming\clean-code\.venv\Lib\site-packages\coverage\control.py:967: CoverageWarning: No data was collected. (no-data-collected); see https://coverage.readthedocs.io/en/7.17.3/messages.html#warning-no-data-collected
+  self._warn("No data was collected.", slug="no-data-collected")
+C:\Users\oskar\Datasystemutvecklingsprogrammet\Methods for Sustainable Programming\clean-code\.venv\Lib\site-packages\pytest_cov\plugin.py:366: CovReportWarning: Failed to generate report: No data to report.
+
+  warnings.warn(CovReportWarning(message), stacklevel=1)
+
+WARNING: Failed to generate report: No data to report.
+
+                                                                         [100%]
+
+============================= 107 passed in 0.21s =============================
